@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BINARY COLOR GENERATOR</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>BINARY COLOR GENERATOR</h2>
+
+      <!-- INPUTS -->
+      <div class="input-group">
+        <label>RED (8-bit)</label>
+        <input
+          type="text"
+          id="redInput"
+          maxlength="8"
+          placeholder="e.g. 11111111"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>GREEN (8-bit)</label>
+        <input
+          type="text"
+          id="greenInput"
+          maxlength="8"
+          placeholder="e.g. 00000000"
+        />
+      </div>
+
+      <div class="input-group">
+        <label>BLUE (8-bit)</label>
+        <input
+          type="text"
+          id="blueInput"
+          maxlength="8"
+          placeholder="e.g. 10101010"
+        />
+      </div>
+
+      <div class="input-group color-name-group">
+        <label>COLOR NAME</label>
+        <input type="text" id="colorNameInput" placeholder="e.g. red or navy" />
+      </div>
+
+      <!-- BUTTON -->
+      <button onclick="generateColor(true)">GENERATE COLOR</button>
+
+      <!-- COLOR PREVIEW -->
+      <h3>COLOR PREVIEW</h3>
+      <div id="colorDisplay">NO COLOR YET</div>
+      <p id="colorName">COLOR: NONE</p>
+      <p>
+        <strong>24-BIT BINARY:</strong>
+        <span id="binary24"> 00000000 00000000 00000000</span>
+      </p>
+
+      <!--HEX VALUE-->
+      <span id="hexValue">HEX: #000000</span>
+      <button id="copyHexBtn">COPY</button>
+
+      <!-- DECIMAL VALUES -->
+      <h3>DECIMAL VALUES</h3>
+      <div class="decimal-values">
+        <p>RED: <span id="redDecimal">0</span></p>
+        <p>GREEN: <span id="greenDecimal">0</span></p>
+        <p>BLUE: <span id="blueDecimal">0</span></p>
+      </div>
+
+      <!-- PRESETS -->
+      <h3 class="presets-heading">PRESETS</h3>
+      <div class="presets">
+        <button onclick="applyPreset('11111111', '00000000', '00000000')">
+          Red
+        </button>
+        <button onclick="applyPreset('00000000', '11111111', '00000000')">
+          Green
+        </button>
+        <button onclick="applyPreset('00000000', '00000000', '11111111')">
+          Blue
+        </button>
+        <button onclick="applyPreset('11111111', '11111111', '00000000')">
+          Yellow
+        </button>
+        <button onclick="applyPreset('00000000', '00000000', '00000000')">
+          Black
+        </button>
+        <button onclick="applyPreset('11111111', '11111111', '11111111')">
+          White
+        </button>
+        <button onclick="applyPreset('00000000', '11111111', '11111111')">
+          Cyan
+        </button>
+        <button onclick="applyPreset('11111111', '00000000', '11111111')">
+          Magenta
+        </button>
+
+        <!-- Grayscale Section -->
+       <button onclick="applyGrayscalePreset('Gray')">
+        Gray
+       </button>
+       <button onclick="applyGrayscalePreset('Dark Gray')">
+        Dark Gray
+       </button>
+       <button onclick="applyGrayscalePreset('Light Gray')">
+        Light Gray
+       </button>
+      </div>
+
+      <footer>
+        <button onclick="resetAll()">RESET ALL FIELDS</button>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
